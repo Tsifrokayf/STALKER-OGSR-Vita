@@ -1,159 +1,111 @@
 <h1 align="center">S.T.A.L.K.E.R. OGSR — PlayStation Vita Edition</h1>
 
 <p align="center">
-  <b>Нативный порт движка OGSR на PlayStation Vita (ARMv7 Cortex-A9 + vitaGL)</b><br>
-  Подробная инструкция по установке VPK, управлению и «картофельным» настройкам графики — в <a href="README_VITA.md"><b>README_VITA.md</b></a>
+  <b>Нативный порт движка OGSR («S.T.A.L.K.E.R.: Тень Чернобыля») на PlayStation Vita</b><br>
+  32-bit ARMv7 Cortex-A9 NEON · vitaGL Hardware Renderer · OpenAL Soft · LuaJIT 2.1 · RmlUi
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-PS%20Vita%20ARMv7-003791?style=flat-square" alt="PS Vita ARMv7">
-  <img src="https://img.shields.io/badge/Renderer-vitaGL%20Forward-1E88E5?style=flat-square" alt="vitaGL">
+  <img src="https://img.shields.io/badge/Platform-PS%20Vita%20ARMv7%20NEON-003791?style=flat-square" alt="PS Vita ARMv7">
+  <img src="https://img.shields.io/badge/Renderer-vitaGL%20Forward%20960x544-1E88E5?style=flat-square" alt="vitaGL">
+  <img src="https://img.shields.io/badge/SDK-VitaSDK-2E7D32?style=flat-square" alt="VitaSDK">
   <img src="https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++20">
-  <img src="https://img.shields.io/badge/status-Stage%201%20Alpha-orange?style=flat-square" alt="Stage 1 Alpha">
+  <img src="https://img.shields.io/badge/status-Alpha%204.2%20(3D%20Verified)-brightgreen?style=flat-square" alt="Alpha 4.2">
 </p>
 
 <p align="center">
   <a href="https://github.com/Tsifrokayf"><img src="https://img.shields.io/badge/автор-Tsifrokayf-181717?style=flat-square&logo=github&logoColor=white" alt="Author: Tsifrokayf"></a>
+  <a href="https://github.com/Tsifrokayf/STALKER-OGSR-Vita/releases"><img src="https://img.shields.io/badge/Скачать-STALKER--OGSR--Vita--Tsifrokayf.vpk-F57C00?style=flat-square" alt="Download VPK"></a>
 </p>
 
 <p align="center">
-  <a href="README_VITA.md"><b>PS Vita (инструкция)</b></a> · <a href="#русский"><b>О движке (RU)</b></a> · <a href="#english"><b>About Engine (EN)</b></a>
+  <a href="#русский"><b>Русский</b></a> · <a href="#установка-vpk"><b>Установка VPK</b></a> · <a href="#управление"><b>Управление</b></a> · <a href="#сборка-из-исходников"><b>Сборка</b></a> · <a href="#english"><b>English</b></a>
 </p>
 
 ---
 
 ## Русский
 
-**OGSR 2** — продолжение [OGSR Engine](https://github.com/OGSR/OGSR-Engine): тот же движок «Тени Чернобыля»,
-но с новым рендером на Vulkan, единым кодом для нескольких платформ и переписанными узкими местами
-(ИИ, звук, интерфейс, загрузка). Цель — играть в моды на OGSR на ПК и на портативных устройствах со стабильными 60 кадрами.
+**S.T.A.L.K.E.R. OGSR — PlayStation Vita Edition** — нативный порт движка **OGSR** («S.T.A.L.K.E.R.: Тень Чернобыля») для **PlayStation Vita** (HENkaku / Ensō) и эмулятора **Vita3K**.
 
-> [!WARNING]
-> Проект в активной разработке. Ветка `main` собирается, но отдельные системы (порты Switch и Android,
-> новый боевой ИИ) ещё не доведены. Готовых сборок пока нет.
+Подробный список изменений, консольные команды графики и технические детали — в [README_VITA.md](README_VITA.md).
 
-### Что нового по сравнению с OGSR
+> Другие порты этой серии:
+> - **Android / macOS / iOS / Linux / Switch / Windows (Vulkan 1.3):** [Tsifrokayf/STALKER-OGSR-Multiplatform](https://github.com/Tsifrokayf/STALKER-OGSR-Multiplatform)
+> - **PlayStation 3 (Cell PPU + RSX 720p, `.pkg`):** [Tsifrokayf/STALKER-OGSR-PS3](https://github.com/Tsifrokayf/STALKER-OGSR-PS3)
 
-| Область | Что сделано |
+### Ключевые особенности (Alpha 4.2)
+
+| Подсистема | Реализация для PlayStation Vita |
 |---|---|
-| **Рендер** | Форвардный рендер на Vulkan вместо D3D11; bindless-материалы мира, VSM-тени, дальняя тень в фоне, LOD скинов, туман и дождь с намоканием, DLSS (Streamline/NGX) и FSR |
-| **Платформы** | Один код на все платформы: Switch и Android — это пресет настроек, а не копия движка. Сборка Switch (`.nro`, devkitPro + mesa/NVK), Android (`libmain.so`, NDK + SDL2), первый Linux-бинарь |
-| **Интерфейс** | Меню, инвентарь, торговля, диалоги, КПК, экран загрузки и всплывающие сообщения на [RmlUi](https://github.com/mikke89/RmlUi) (HTML/CSS), управление с геймпада, колесо оружия |
-| **ИИ** | Боевой ИИ v2: запрос позиций, командир боя, «запечённые» дома из AI-сетки, карта угрозы; слух и зрение NPC с учётом того, заметили ли игрока |
-| **Звук** | Глухость за стенами, HDR-микс, распространение звука по AI-сетке, автоматический реверб; на Switch — свой драйвер на DSP (audren) |
-| **Производительность** | Сборщик Lua без рывков (финализаторы luabind вне атомарной фазы), быстрый спавн NPC, фоновая предзагрузка, приоритеты потоков, аим-ассист для геймпада |
-| **Сеть** | Транспорт на GameNetworkingSockets (`xrOnlineNet`) — основа для совместной игры |
-| **Обновления** | Встроенный апдейтер: проверяет GitHub Releases этого репозитория, качает сборку с подписанным манифестом (Ed25519) и подменяет файлы при следующем запуске — на ПК, Switch и Android |
+| **Рендерер `xrRenderVitaGL`** | Аппаратный форвардный рендер под `SGX543MP4+` (`960×544`): нативный **2048×2048 террейн** + аппаратный слой микро-детализации `detail_grnd_grass` на `GL_TEXTURE1`, запечённые лайтмапы X-Ray, живой DDS-кубмап скайбокс, деревья (`OGF_TREEDEF2`), вода/стёкла, динамический свет от солнца/костров/ламп/фонарика |
+| **Оптимизации под реальные 444 МГц** | Секторно-портальная отсечка динамики (в бункере `dyn: 63 → 15`, `DC: 133 → 57`, `TRI: 92K → 34K`), VBO/IBO в CDRAM для динамики (`VitaMeshBlob`), 3-уровневые SWI LOD (`<35 м` / `35–65 м` / `>65 м`), сортировка статики по стейтам, дистанционный 1-костный скиннинг (>22 м) и троттлинг костей (>45 м) |
+| **Память 512 МБ (`ATTRIBUTE2=12`)** | Авто-проба CDRAM (`VRAM=92 МБ + RAM=12 МБ`), раздельные VBO `level.geom` (32 Б для лайтмапов / 24 Б для земли и деревьев: `VB=31.6 МБ`, `IB=18.4 МБ`), **16-метровые тайлы CDB** (макс. тайл 0.53 МБ, радиус 64 м, без фрагментации кучи `newlib`) |
+| **Потокобезопасность и стабильность** | Отложенная загрузка текстур в главный GL-поток (`IsGLThread()` + `FlushPendingUploads()`) — устранены вылеты при фоновом спавне НПС/мутантов на улице и выходе из Деревни новичков; исправлены сталкеры у костра (`Bone_GetAnimPos`) и пробой подземных секторов |
+| **Интерфейс, звук и управление** | Интерфейс **RmlUi**, звук **OpenAL Soft**, живой скелетный скиннинг 1W–4W (`CVitaKinematics`, внешние `.omf`), полная раскладка под кнопки/стики/сенсор PS Vita |
+| **Проверено в живом тесте (Vita3K)** | Загрузка полной 5.6 ГБ «Тени Чернобыля» (Кордон: 11 538 визуалов, 24 сектора, 69 порталов, Сидорович и Деревня новичков), **2000+ кадров подряд без ошибок GL (`glErr=0x0`)**, 42–63 FPS на Vita3K ПК и ускорение `submit` в 3× на мобильном Vita3K |
 
-### Платформы
+---
 
-| Платформа | Состояние | Как собрать |
-|---|---|---|
-| Windows x64 | ✅ основная | Visual Studio 2022, `Engine.sln` — см. [docs/BUILD_VULKAN.md](docs/BUILD_VULKAN.md) |
-| Nintendo Switch (homebrew) | 🟡 играбельно, оптимизация | CMake + `cmake/toolchain-switch.cmake` (devkitPro) |
-| Android arm64 | 🟠 запуск движка | `ogsr_engine/cmake/android/build.sh` (NDK 27, SDL2) |
-| Linux | 🟠 первый бинарь | `ogsr_engine/CMakeLists.txt` + `cmake/toolchain-aarch64-linux-clang.cmake` |
+### Установка VPK
 
-### Сборка под Windows
+> Требуется ваша легальная копия **«S.T.A.L.K.E.R.: Тень Чернобыля» (1.0006)**. Игровые файлы в репозитории не распространяются.
 
-Нужно: **Visual Studio 2022** (нагрузка «Разработка классических приложений на C++» + ATL),
-**[Vulkan SDK](https://vulkan.lunarg.com) 1.3+** с заданной переменной `VULKAN_SDK`, **Git**.
+1. Скачайте **`STALKER-OGSR-Vita-Tsifrokayf.vpk`** из [Releases](https://github.com/Tsifrokayf/STALKER-OGSR-Vita/releases) и установите через **VitaShell** (нужны HENkaku / Ensō + `kubridge` / `libshacccg.suprx` в `ur0:data/`) или **Vita3K**.
+2. Создайте папку на карте памяти:
+   ```text
+   ux0:data/stalker_ogsr/
+   ```
+3. Скопируйте туда файлы «S.T.A.L.K.E.R.: Тень Чернобыля» (1.0006):
+   - Архивы `gamedata.db0` … `gamedata.dbd`
+   - Папку `gamedata/` (при наличии правок/ресурсов OGSR)
+   - Файл `fsgame.ltx` скопируется из `app0:` автоматически при первом запуске.
+4. Запустите **S.T.A.L.K.E.R. OGSR** из LiveArea! Логи пишутся в `ux0:data/stalker_ogsr/stderr.log` и `_appdata_/logs/`.
 
-```bat
-git clone https://github.com/Tsifrokayf/STALKER-OGSR-Multiplatform.git
-cd STALKER-OGSR-Multiplatform
-Update_Components.cmd
+---
+
+### Управление
+
+- **Левый стик:** движение (`WASD`)
+- **Правый стик:** обзор камеры / курсор в меню
+- **R / L:** огонь / прицеливание
+- **Крест (×) / Круг (○) / Треугольник (△) / Квадрат (□):** прыжок / присед / использовать-говорить / перезарядка
+- **Крестовина (D-Pad):** быстрые слоты F1–F4 / навигация в меню
+- **Start / Select:** пауза (удержание: быстрое сохранение) / инвентарь (удержание: КПК)
+
+Тонкая настройка графики и дальности — через консольные переменные `r_vita_*` в `user.ltx` (полная таблица в [README_VITA.md](README_VITA.md)).
+
+---
+
+### Сборка из исходников
+
+Требуется **VitaSDK** (`vitaGL`, `openal-soft`, `luajit`), `cmake`, `ninja`:
+
+```bash
+export VITASDK=/usr/local/vitasdk
+vdpm refresh 2026.08
+vdpm install vitaGL openal-soft luajit
+bash scripts/build_vita.sh
 ```
 
-Затем вручную поставить зависимости, которые скрипт не качает сам (RmlUi + freetype, AMD FidelityFX SDK,
-Streamline, meshoptimizer) — точные команды записаны комментариями в `Update_Components.cmd`.
-После этого открыть `Engine.sln`, выбрать `Release | x64` и собрать решение.
-
-Скомпилированные шейдеры (`*.spv`) лежат в репозитории, glslc для запуска не нужен.
-Подробности, деплой в игру и частые ошибки — в [docs/BUILD_VULKAN.md](docs/BUILD_VULKAN.md).
-
-### Структура репозитория
-
-```
-ogsr_engine/        исходники движка
-  xr_3da/           ядро и главный цикл
-  xrCore/ xrCDB/    базовые библиотеки, коллизии
-  xrGame/           игровая логика, ИИ, интерфейс RmlUi
-  Layers/xrRenderVulkan/   рендер на Vulkan
-  xrSound/          звук (OpenAL, audren на Switch)
-  xrOnlineNet/      сетевой транспорт
-  android/ cmake/   сборка Android, Switch, Linux
-3rd_party/          сторонние библиотеки (часть подтягивает Update_Components.cmd)
-Game/               ресурсы движка (gamedata)
-_tools/             утилиты: упаковка ресурсов для Switch, выпуск обновлений (update/), разбор профилей, шрифты UI
-docs/               документация по сборке
-```
-
-### Лицензия
-
-Код движка основан на исходниках X-Ray от GSC Game World и распространяется на условиях
-[LICENSE.md](LICENSE.md): **только некоммерческое использование**, с сохранением уведомления об авторских правах.
-Сторонние библиотеки в `3rd_party/` — под своими лицензиями.
-
-Проект не связан с Nintendo, GSC Game World или AMD/NVIDIA. Для игры нужна своя легальная копия
-«S.T.A.L.K.E.R.: Тень Чернобыля»; ресурсы игры в репозитории не распространяются.
-
-### Автор порта
-
-**Tsifrokayf** — мультиплатформенный порт (Android, macOS Apple Silicon, iOS/iPadOS, Linux, Switch), мобильный лаунчер и менеджер сборок/модов, апскейлеры (FSR/DLSS/XeSS/OptiScaler/Magpie/Qualcomm) + FrameGen, автонастройка графики и исправления. Подробности: [README_MULTIPLATFORM.md](README_MULTIPLATFORM.md).
-
-### Благодарности
-
-Всем, на чьей работе стоит этот движок: [babasha](https://github.com/babasha), [lesad710](https://github.com/lesad710), команде [OGSR](https://github.com/OGSR/OGSR-Engine) и её
-[участникам](https://github.com/OGSR/OGSR-Engine/graphs/contributors), а также
-[Im-dex](https://github.com/Im-dex), [SkyLoader](https://github.com/SkyLoaderr), [Shoker](https://github.com/ShokerStlk),
-[OpenXRay](https://github.com/OpenXRay/xray-16), [vTurbine](https://github.com/vTurbine), [solbjorn](https://github.com/solbjorn),
-[abramcumner](https://github.com/abramcumner), [ForserX](https://github.com/ForserX), [Xottab-DUTY](https://github.com/Xottab-DUTY),
-[morrey](https://github.com/morrey), [Anomaly](https://bitbucket.org/anomalymod/xray-monolith),
-[Alpet & KD](https://github.com/joye-ramone/xray_xp_dev), [CoC-Xray](https://github.com/revolucas/CoC-Xray),
-авторам [RmlUi](https://github.com/mikke89/RmlUi), [devkitPro](https://devkitpro.org) и [mesa](https://mesa3d.org).
+Готовый `.vpk` сохраняется в `dist/STALKER-OGSR-Vita-Tsifrokayf.vpk`. Также доступен готовый CI-файл [ci/build-vita.yml](ci/build-vita.yml).
 
 ---
 
 ## English
 
-**OGSR 2** continues [OGSR Engine](https://github.com/OGSR/OGSR-Engine): the same Shadow of Chernobyl engine with a new
-Vulkan renderer, a single codebase for several platforms, and rewritten hot spots (AI, audio, UI, loading).
-The goal is to play OGSR-based mods on PC and handhelds at a stable 60 fps.
+**S.T.A.L.K.E.R. OGSR — PlayStation Vita Edition** is a native port of the **OGSR Engine** (*S.T.A.L.K.E.R.: Shadow of Chernobyl*) for **Sony PlayStation Vita** (32-bit ARMv7 Cortex-A9 NEON + `vitaGL` + OpenAL Soft + LuaJIT 2.1).
 
-> [!WARNING]
-> Work in progress. `main` builds, but the Switch and Android ports and the new combat AI are not finished. No binary releases yet.
+### Highlights (Alpha 4.2)
 
-**Highlights**
+- **Native `xrRenderVitaGL` Renderer (`960×544`):** full **2048×2048 terrain** + hardware tiled detail layer on `GL_TEXTURE1`, baked X-Ray lightmaps, weather skyboxes, trees (`OGF_TREEDEF2`), dynamic lighting, sector/portal culling for dynamic objects, 3-tier SWI LODs, and dynamic VBO/IBO mesh caching in CDRAM.
+- **512 MB Vita Memory & Stability:** auto-probed CDRAM (`ATTRIBUTE2=12`), thread-safe deferred `vitaGL` texture uploads (`IsGLThread()` + `FlushPendingUploads()`), **16 m tiled CDB** collision streaming (eliminating `newlib` heap fragmentation when leaving Rookie Village), and skeletal skinning (`CVitaKinematics` + external `.omf`).
+- **Quick Start:** install `STALKER-OGSR-Vita-Tsifrokayf.vpk` from [Releases](https://github.com/Tsifrokayf/STALKER-OGSR-Vita/releases), copy your legal *Shadow of Chernobyl (1.0006)* `gamedata.db*` archives into `ux0:data/stalker_ogsr/`, and launch from LiveArea. Full technical guide: [README_VITA.md](README_VITA.md).
 
-- **Vulkan forward renderer** replacing D3D11: bindless world materials, VSM shadows, async far shadow, skinned LODs, fog, rain and wetness, DLSS and FSR.
-- **One codebase, many targets**: Windows x64, Nintendo Switch homebrew (`.nro`, devkitPro + mesa/NVK), Android arm64 (NDK + SDL2), Linux. Handheld targets are a settings preset, not a fork.
-- **RmlUi interface**: main menu, inventory, trade, dialogs, PDA, loading screen and HUD news in HTML/CSS, full gamepad support, weapon wheel.
-- **Combat AI v2**: position queries, squad commander, houses baked from the AI mesh, threat map; NPC hearing and sight depend on whether they have noticed the player.
-- **Audio**: occlusion, HDR mix, sound propagation over the AI mesh, automatic reverb; a native DSP (audren) backend on Switch.
-- **Performance**: stall-free Lua GC, fast NPC spawning, background preloading, thread priorities, gamepad aim assist.
-- **Networking**: GameNetworkingSockets transport (`xrOnlineNet`) as the base for co-op.
-- **Updates**: built-in updater that checks this repository's GitHub Releases, downloads an Ed25519-signed build and swaps it in at the next start (PC, Switch, Android).
+---
 
-**Building on Windows** — Visual Studio 2022 (Desktop C++ + ATL), Vulkan SDK 1.3+ with `VULKAN_SDK` set, Git:
+### Автор и благодарности / Author & Credits
 
-```bat
-git clone https://github.com/Tsifrokayf/STALKER-OGSR-Multiplatform.git
-cd STALKER-OGSR-Multiplatform
-Update_Components.cmd
-```
-
-Then install the manual dependencies listed as comments in `Update_Components.cmd` (RmlUi + freetype, AMD FidelityFX SDK,
-Streamline, meshoptimizer), open `Engine.sln`, pick `Release | x64` and build. Full guide (in Russian): [docs/BUILD_VULKAN.md](docs/BUILD_VULKAN.md).
-
-**Port Author** — **Tsifrokayf**.
-
-**Credits** — everyone whose work this engine stands on: [babasha](https://github.com/babasha), [lesad710](https://github.com/lesad710), the [OGSR](https://github.com/OGSR/OGSR-Engine) team and
-[contributors](https://github.com/OGSR/OGSR-Engine/graphs/contributors), [OpenXRay](https://github.com/OpenXRay/xray-16),
-[Anomaly](https://bitbucket.org/anomalymod/xray-monolith), [CoC-Xray](https://github.com/revolucas/CoC-Xray) and the people
-listed in the Russian section, plus the authors of [RmlUi](https://github.com/mikke89/RmlUi), [devkitPro](https://devkitpro.org)
-and [mesa](https://mesa3d.org).
-
-**License** — engine code derives from GSC Game World's X-Ray source and is covered by [LICENSE.md](LICENSE.md):
-**non-commercial use only**. Third-party libraries keep their own licenses. Not affiliated with Nintendo, GSC Game World, AMD or NVIDIA.
-You need your own copy of S.T.A.L.K.E.R.: Shadow of Chernobyl; no game assets are distributed here.
+- **Автор порта / Port Author:** **Tsifrokayf**
+- **Благодарности / Credits:** [babasha](https://github.com/babasha), [lesad710](https://github.com/lesad710), [OGSR Engine Team](https://github.com/OGSR/OGSR-Engine), [OpenXRay](https://github.com/OpenXRay/xray-16), [RmlUi](https://github.com/mikke89/RmlUi) и сообществу **VitaSDK / vitaGL**.
+- **Лицензия / License:** основано на исходниках X-Ray (GSC Game World), распространяется по [LICENSE.md](LICENSE.md) (**только некоммерческое использование / non-commercial use only**). Ресурсы игры в репозитории не содержатся.
